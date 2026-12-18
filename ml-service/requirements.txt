@@ -1,6 +1,6 @@
 fastapi==0.115.0
 uvicorn[standard]==0.30.6
-mediapipe==0.10.21
+mediapipe==1.4.0
 numpy==2.1.1
 opencv-python-headless==4.11.0.86
 pandas==2.2.3
