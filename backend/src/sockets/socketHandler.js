@@ -25,6 +25,9 @@ const isLocalhostUrl = url =>
 const isAllowedOrigin = origin => {
   const normalized = (origin || '').trim().replace(/\/$/, '')
   if (!normalized || allowedOrigins.includes(normalized)) return true
+  if (/^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)*\.(vercel\.app|netlify\.app|pages\.dev|onrender\.com)$/i.test(normalized)) {
+    return true
+  }
   return /^https?:\/\/(localhost|127\.0\.0\.1|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})(:\d+)?$/i.test(
     normalized
   )
