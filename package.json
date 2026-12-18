@@ -8,11 +8,8 @@
   "scripts": {
     "dev:frontend": "npm run dev --workspace frontend",
     "dev:backend": "npm run dev --workspace backend",
+    "start:backend": "npm run start --workspace backend",
     "dev": "npm run dev:frontend",
-    "build:frontend": "npm run build --workspace frontend",
-    "build:backend": "npm run build --workspace backend"
-  },
-  "devDependencies": {
-    "@rollup/rollup-win32-x64-msvc": "^4.62.3"
+    "build:frontend": "npm run build --workspace frontend"
   }
 }
