@@ -1,4 +1,4 @@
-# InvigiAI — Intelligent Examination Monitoring System
+# InvigiAI – Intelligent Examination Monitoring System
 
 [![FastAPI](https://img.shields.io/badge/ML_Service-FastAPI_2.0-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![React](https://img.shields.io/badge/Frontend-React_18_%7C_Vite_8-61DAFB?logo=react&logoColor=black)](https://react.dev/)
@@ -204,17 +204,17 @@ npm run dev
 
 ## Production Deployment (Free Tier)
 
-1. **Database — MongoDB Atlas (M0 Free Tier)**:
+1. **Database – MongoDB Atlas (M0 Free Tier)**:
    - Create a cluster, whitelist network access, and set `MONGODB_URI` in `backend/.env` (without `< >` around the password, e.g. `mongodb+srv://<user>:<password>@<cluster>.mongodb.net/invigi_ai?retryWrites=true&w=majority`).
-2. **ML Service — Hugging Face Spaces (Docker Space, 16 GB RAM Free)**:
-   - Deploy `ml-service/` on port `7860` (`uvicorn src.main:app --host 0.0.0.0 --port 7860`), ensuring `ultralytics` is included alongside `requirements.txt`.
-3. **Backend — Render (Free Web Service)**:
+2. **ML Service – Render (Web Service)**:
+   - Deploy `ml-service/` on Render (`pip install -r requirements.txt` with `ultralytics`, start command `uvicorn src.main:app --host 0.0.0.0 --port $PORT`).
+3. **Backend – Render (Free Web Service)**:
    - Deploy `backend/` (`npm install` / `npm start`) with environment variables:
      - `MONGODB_URI`, `JWT_SECRET`
      - `CLIENT_URL=https://<your-frontend-domain>` (supports comma-separated origins)
-     - `ML_SERVICE_URL=https://<your-ml-space>.hf.space`
+     - `ML_SERVICE_URL=https://<your-ml-service>.onrender.com`
      - Optional SMTP for Forgot Password emails: `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`
-4. **Frontend — Vercel / Cloudflare Pages (Free HTTPS)**:
+4. **Frontend – Vercel / Cloudflare Pages (Free HTTPS)**:
    - Deploy `frontend/` (`npm run build`, output `dist/`) with:
      - `VITE_API_URL=https://<your-backend>.onrender.com`
      - `VITE_SOCKET_URL=https://<your-backend>.onrender.com`
