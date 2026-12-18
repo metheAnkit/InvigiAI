@@ -1,0 +1,10 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+mediapipe==0.10.21
+numpy==2.1.1
+opencv-python-headless==4.11.0.86
+pandas==2.2.3
+scikit-learn==1.5.2
+joblib==1.4.2
+requests==2.32.3
+pydantic==2.9.2
