@@ -40,17 +40,17 @@ flowchart TD
 
     Cam1 --> MonCtx
     Cam2 --> MonCtx
-    MonCtx -->|Base64 Frames (~2 FPS)| Sock
-    Sock -->|Proxy /detect Payload| PythonML
+    MonCtx -->|"Base64 Frames (~2 FPS)"| Sock
+    Sock -->|"Proxy /detect Payload"| PythonML
     PythonML --> Pose
     Pose --> VisGate
     VisGate --> IsoForest
     PythonML --> YOLO
     IsoForest & YOLO & Pose --> Fusion
-    Fusion -->|Analysis Dict + Alerts| Sock
+    Fusion -->|"Analysis Dict + Alerts"| Sock
     Sock --> AlertDebounce
-    AlertDebounce -->|alert:new, session:updated| Dash
-    Sock -->|Acknowledgment Data| HUD
+    AlertDebounce -->|"alert:new, session:updated"| Dash
+    Sock -->|"Acknowledgment Data"| HUD
 ```
 
 ---
