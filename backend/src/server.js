@@ -45,6 +45,9 @@ const startServer = async () => {
     next()
   })
 
+  app.get('/', (_req, res) =>
+    res.json({ ok: true, service: 'InvigiAI Backend API', health: '/health' })
+  )
   app.get('/health', (_req, res) => res.json({ ok: true }))
   app.use('/api/auth', authRoutes)
   app.use('/api/sessions', sessionRoutes)
