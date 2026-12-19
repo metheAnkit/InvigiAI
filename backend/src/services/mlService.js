@@ -1,8 +1,10 @@
 const axios = require('axios')
 
+const mlBaseUrl = (process.env.ML_SERVICE_URL || 'http://localhost:8000').trim().replace(/\/+$/, '')
+
 const mlClient = axios.create({
-  baseURL: process.env.ML_SERVICE_URL || 'http://localhost:8000',
-  timeout: 15000
+  baseURL: mlBaseUrl,
+  timeout: 60000
 })
 
 const sendFrameForAnalysis = async payload => {
