@@ -7,8 +7,8 @@ const severityStyles = {
 }
 
 const AlertPanel = ({ alerts = [], onClear }) => (
-  <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
-    <div className="mb-5 flex items-center justify-between">
+  <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-soft sm:p-6">
+    <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div>
         <h2 className="flex items-center gap-2 text-xl font-bold text-slate-900">
           <FiBell /> Recent Alerts
@@ -47,7 +47,7 @@ const AlertPanel = ({ alerts = [], onClear }) => (
             <div
               key={key}
               className={[
-                'rounded-2xl border p-4 transition-all',
+                'animate-fade-up rounded-2xl border p-4 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md',
                 severityStyles[alert.severity] || 'border-slate-200 bg-slate-50 text-slate-700'
               ].join(' ')}
             >

@@ -8,11 +8,11 @@ const AuthPromptModal = ({ isOpen, onClose, title = 'Account Required', message 
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex min-h-screen items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
+      className="animate-fade-in fixed inset-0 z-[100] flex min-h-screen items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-7 text-slate-900 shadow-2xl"
+        className="animate-scale-in w-full max-w-md rounded-3xl border border-slate-200 bg-white p-7 text-slate-900 shadow-2xl"
         onClick={event => event.stopPropagation()}
       >
         <div className="mb-4 flex items-start justify-between gap-3">

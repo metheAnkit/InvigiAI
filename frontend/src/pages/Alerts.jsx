@@ -75,7 +75,7 @@ const Alerts = () => {
               <div
                 key={key}
                 className={[
-                  'rounded-3xl border bg-white p-5 shadow-soft transition',
+                  'animate-fade-up rounded-3xl border bg-white p-5 shadow-soft transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md',
                   isCritical ? 'border-rose-200/80 bg-rose-50/20' : 'border-slate-200'
                 ].join(' ')}
               >

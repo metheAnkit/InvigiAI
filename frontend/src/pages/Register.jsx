@@ -38,7 +38,7 @@ const Register = () => {
 
   return (
   <div className="min-h-screen bg-[radial-gradient(circle_at_top_left,rgba(59,130,246,0.22),transparent_28%),linear-gradient(135deg,#2563eb_0%,#1d4ed8_38%,#0f172a_100%)] px-4 py-10 sm:px-6 lg:px-8">
-    <div className="mx-auto grid min-h-[calc(100vh-5rem)] max-w-6xl gap-8 lg:grid-cols-[1.1fr_0.9fr]">
+    <div className="mx-auto grid min-h-[calc(100vh-5rem)] max-w-6xl gap-8 lg:grid-cols-[1.1fr_0.9fr] animate-fade-up">
       <section className="rounded-[2rem] bg-white p-8 shadow-soft">
         <div className="mb-8">
           <p className="text-sm font-semibold uppercase tracking-[0.25em] text-sky-600">Register</p>

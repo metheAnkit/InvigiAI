@@ -56,6 +56,7 @@ export const saveStoredAuth = auth => {
 
   window.localStorage.setItem(authStorageKey, JSON.stringify(auth))
   setAuthToken(auth.token)
+  window.dispatchEvent(new Event('auth-changed'))
 }
 
 export const updateStoredUser = user => {
@@ -75,6 +76,7 @@ export const clearStoredAuth = () => {
 
   window.localStorage.removeItem(authStorageKey)
   setAuthToken(null)
+  window.dispatchEvent(new Event('auth-changed'))
 }
 
 const storedAuth = getStoredAuth()

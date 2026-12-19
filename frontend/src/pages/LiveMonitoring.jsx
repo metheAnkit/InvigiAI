@@ -156,17 +156,17 @@ const LiveMonitoring = () => {
                 Enter any invite code to join the correct camera room. Each camera can also generate its own invite separately.
               </p>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
               <input
                 value={joinCode}
                 onChange={event => setJoinCode(event.target.value)}
                 placeholder="Enter invite code to join any camera"
-                className="min-w-[240px] rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700"
+                className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 sm:min-w-[240px]"
               />
               <button
                 type="button"
                 onClick={() => joinRoomByCode(joinCode)}
-                className="rounded-2xl bg-sky-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-sky-500"
+                className="w-full rounded-2xl bg-sky-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-sky-500 sm:w-auto"
               >
                 Join Invite
               </button>

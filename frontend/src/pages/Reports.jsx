@@ -99,7 +99,7 @@ const Reports = () => {
         </div>
         <button
           onClick={() => downloadFile(`invigi-ai-exam-report-${Date.now()}.csv`, buildCsv(studentReports))}
-          className="flex items-center gap-2 rounded-2xl bg-sky-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-sky-500/25 transition hover:bg-sky-400"
+          className="flex w-full items-center justify-center gap-2 rounded-2xl bg-sky-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-sky-500/25 transition hover:bg-sky-400 sm:w-auto"
         >
           <FiDownload /> Download Full Report
         </button>
@@ -110,8 +110,12 @@ const Reports = () => {
           ['Monitored Stations', totals.students, FiUsers, 'text-sky-600'],
           ['Live Alerts Logged', totals.alerts, FiAlertTriangle, totals.alerts > 0 ? 'text-amber-600' : 'text-slate-600'],
           ['Behavioral Anomalies', totals.anomalies, FiFileText, totals.anomalies > 0 ? 'text-rose-600' : 'text-slate-600']
-        ].map(([label, value, Icon, colorClass]) => (
-          <div key={label} className="rounded-3xl border border-slate-200 bg-white p-5 shadow-soft">
+        ].map(([label, value, Icon, colorClass], idx) => (
+          <div
+            key={label}
+            style={{ animationDelay: `${idx * 60}ms` }}
+            className="animate-fade-up rounded-3xl border border-slate-200 bg-white p-5 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-sky-200 hover:shadow-lg"
+          >
             <div className="flex items-center gap-2 text-sm text-slate-500">
               <Icon /> {label}
             </div>
@@ -134,7 +138,7 @@ const Reports = () => {
           {studentReports.map(student => (
             <div
               key={student.uid}
-              className="flex flex-col gap-4 rounded-2xl border border-slate-200 p-5 lg:flex-row lg:items-center lg:justify-between transition hover:border-slate-300"
+              className="animate-fade-up flex flex-col gap-4 rounded-2xl border border-slate-200 p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-200 hover:shadow-md lg:flex-row lg:items-center lg:justify-between"
             >
               <div>
                 <div className="flex items-center gap-2 font-bold text-slate-900">

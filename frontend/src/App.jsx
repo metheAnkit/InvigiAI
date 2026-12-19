@@ -18,13 +18,18 @@ import TermsAndConditions from './pages/TermsAndConditions'
 import { getStoredAuth } from './services/api'
 
 const AppShell = ({ children }) => {
+  const location = useLocation()
   const [isLoggedIn, setIsLoggedIn] = useState(() => Boolean(getStoredAuth()?.token))
   const [showAuthPrompt, setShowAuthPrompt] = useState(false)
 
   useEffect(() => {
     const syncAuth = () => setIsLoggedIn(Boolean(getStoredAuth()?.token))
     window.addEventListener('storage', syncAuth)
-    return () => window.removeEventListener('storage', syncAuth)
+    window.addEventListener('auth-changed', syncAuth)
+    return () => {
+      window.removeEventListener('storage', syncAuth)
+      window.removeEventListener('auth-changed', syncAuth)
+    }
   }, [])
 
   const handleFeatureClickCapture = event => {
@@ -44,10 +49,12 @@ const AppShell = ({ children }) => {
   }
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col overflow-x-hidden">
       <Navbar />
-      <main onClickCapture={handleFeatureClickCapture} className="flex-1 px-4 pb-6 pt-28 sm:px-6 lg:px-8">
-        {children}
+      <main onClickCapture={handleFeatureClickCapture} className="flex-1 px-4 pb-6 pt-24 sm:px-6 sm:pt-28 lg:px-8">
+        <div key={location.pathname} className="animate-fade-up">
+          {children}
+        </div>
       </main>
       <Footer />
       <AuthPromptModal

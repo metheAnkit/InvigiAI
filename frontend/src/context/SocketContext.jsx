@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, useCallback } from 'react'
 import { io } from 'socket.io-client'
+import { getStoredAuth } from '../services/api'
 
 const SocketContext = createContext(null)
 
@@ -27,10 +28,18 @@ export const SocketProvider = ({ children }) => {
   const [sessions, setSessions] = useState([])
 
   const fetchInitialData = useCallback(async () => {
+    const auth = getStoredAuth()
+    if (!auth?.token) {
+      setAlerts([])
+      setSessions([])
+      return
+    }
+
     try {
+      const headers = { Authorization: `Bearer ${auth.token}` }
       const [alertsRes, sessionsRes] = await Promise.allSettled([
-        fetch(`${API_BASE_URL}/api/alerts`),
-        fetch(`${API_BASE_URL}/api/sessions`)
+        fetch(`${API_BASE_URL}/api/alerts`, { headers }),
+        fetch(`${API_BASE_URL}/api/sessions`, { headers })
       ])
 
       if (alertsRes.status === 'fulfilled' && alertsRes.value.ok) {
@@ -52,6 +61,18 @@ export const SocketProvider = ({ children }) => {
   }, [])
 
   useEffect(() => {
+    const handleAuthSync = () => {
+      if (!getStoredAuth()?.token) {
+        setAlerts([])
+        setSessions([])
+      } else {
+        fetchInitialData()
+      }
+    }
+
+    window.addEventListener('storage', handleAuthSync)
+    window.addEventListener('auth-changed', handleAuthSync)
+
     fetchInitialData()
 
     const client = io(SOCKET_BASE_URL, {
@@ -61,6 +82,7 @@ export const SocketProvider = ({ children }) => {
     })
 
     client.on('alert:new', alert => {
+      if (!getStoredAuth()?.token) return
       setAlerts(current => {
         const exists = current.some(a => (a._id && a._id === alert._id) || (a.id && a.id === alert.id))
         if (exists) return current
@@ -73,6 +95,7 @@ export const SocketProvider = ({ children }) => {
     })
 
     client.on('session:new', session => {
+      if (!getStoredAuth()?.token) return
       setSessions(current => {
         const exists = current.some(s => (s._id && s._id === session._id) || (s.id && s.id === session.id))
         if (exists) return current
@@ -81,6 +104,7 @@ export const SocketProvider = ({ children }) => {
     })
 
     client.on('session:updated', updatedSession => {
+      if (!getStoredAuth()?.token) return
       setSessions(current =>
         current.map(s => {
           if ((s._id && s._id === updatedSession._id) || (s.id && s.id === updatedSession.id)) {
@@ -92,6 +116,7 @@ export const SocketProvider = ({ children }) => {
     })
 
     client.on('session:deleted', ({ id }) => {
+      if (!getStoredAuth()?.token) return
       setSessions(current => current.filter(s => s._id !== id && s.id !== id))
     })
 
@@ -102,6 +127,8 @@ export const SocketProvider = ({ children }) => {
     setSocket(client)
 
     return () => {
+      window.removeEventListener('storage', handleAuthSync)
+      window.removeEventListener('auth-changed', handleAuthSync)
       client.disconnect()
     }
   }, [fetchInitialData])
